@@ -42,6 +42,8 @@
 - To be determined
 
 ## About C
+### Auto completioon
+- [ ] macros in `stdlib.h` and so on
 
 ### Ctags
 - [ ] how to deal with token pasting(##). maybe a fuzzy matching which just drop all unknown token?
@@ -68,6 +70,9 @@
   - open new projects (Linux: fzf)
   - delete projects from lists
   - Return to homepage from current project, quit everything, restore env, and then open new projects
+
+### Sesssion.vim
+- [ ] restore window size
 
 ### auto-switch srf
 - [ ] Auto-switch Input Method

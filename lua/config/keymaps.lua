@@ -277,7 +277,7 @@ local function LoadCtags()
 		filetypes[ft]()
 	else
 		if vim.g.project_root_path then
-			vim.o.tags = vim.o.tags .. vim.g.project_root_path .. "tagfiles/**/tags,"
+			vim.o.tags = vim.o.tags .. vim.g.project_root_path .. "/tagfiles/**/tags,"
 		else
 			vim.o.tags = vim.o.tags .. "tagfiles/**/tags,"
 		end
@@ -319,9 +319,9 @@ vim.keymap.set("n", "g}", function()
 	local name, section = string.match(word, "(.+)%((%d*).*%).*")
 	-- vim.notify("name:" .. name .. "\nsection" .. section)
 	if section then
-		vim.cmd("Sman " .. section .. " " .. name)
+		vim.cmd("Man " .. section .. " " .. name)
 	else
-		vim.cmd("Sman " .. name)
+		vim.cmd("Man " .. name)
 	end
 	-- else
 	-- 	vim.keymap.set("n", "g}", function()
@@ -333,7 +333,7 @@ end, { desc = "Open man" })
 
 vim.keymap.set("v", "g}", function()
 	vim.cmd('normal! "vy')
-	vim.cmd([[Sman  ]] .. vim.fn.getreg("v") .. [[
+	vim.cmd([[Man  ]] .. vim.fn.getreg("v") .. [[
   /\V]] .. vim.fn.getreg("v"))
 end, { desc = "Open man" })
 

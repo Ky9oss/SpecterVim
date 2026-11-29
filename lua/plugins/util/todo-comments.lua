@@ -50,7 +50,6 @@ return {
 			default = { "Identifier", "#7C3AED" },
 			test = { "Identifier", "#FF00FF" },
 		},
-    -- TODO: Merge this into telescope.nvim
 		search = {
 			command = "rg",
 			args = {
@@ -63,6 +62,12 @@ return {
 				"!node_modules/**",
 				"-g",
 				"!autom4te.cache/**",
+				"-g",
+				"!tagfiles/**",
+				"-g",
+				"!temp/**",
+				"-g",
+				"!bin/**",
 				"-g",
 				"!tags",
 				"-g",

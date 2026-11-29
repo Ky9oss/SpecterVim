@@ -505,7 +505,6 @@ vim.api.nvim_create_autocmd({ "TextYankPost" }, {
 	end,
 })
 
-
 -- Hook p for Shada
 if vim.g.debug == true then
 	vim.keymap.set("n", "p", function()
@@ -535,33 +534,39 @@ if top_item.module == "ctags"
   let current_nr = winnr()
   wincmd p
 
-  " This should be executed before getqflist.
-  execute ".cc"
+  let lnum = line('.')
+  execute current_nr "wincmd w"
+  execute lnum . 'cc'
 
-  " sleep 100m
-  let qf = getqflist({'idx': 0, 'items': 1})
-  let item = qf.items[qf.idx - 1]
+  " This should be executed before getqflist.
+  " execute ".cc"
+  " let qf = getqflist({'idx': 0, 'items': 1})
+  " let item = qf.items[qf.idx - 1]
+
+  let item = qf.items[lnum - 1]
   let cmd = item.user_data.cmd
   let filename = item.user_data.filename
 
-  execute current_nr "wincmd w"
-  execute "edit " filename
+  " execute "edit " filename
 
-  " 从Ctags到Vim search，可能有转义问题
-  " 以下转义取自Neovim: src/nvim/ex_getln.c
-  " # define PATH_ESC_CHARS " \t\n*?[{`$\\%#'\"|!<"
-  " # define SHELL_ESC_CHARS " \t\n*?[{`$\\%#'\"|!<>();&"
-  " # define BUFFER_ESC_CHARS " \t\n*?[`$\\%#'\"|!<"
+  if !empty(cmd)
 
-  let cmd = escape(cmd, "\t\n*[]`#!")
-  " let cmd = substitute(cmd, '\\\\', '\\', 'g')
-  " let cmd = substitute(cmd, '\[', '\\\[', 'g')
-  " let cmd = substitute(cmd, '\]', '\\\]', 'g')
+    " 从Ctags到Vim search，可能有转义问题
+    " 以下转义取自Neovim: src/nvim/ex_getln.c
+    " # define PATH_ESC_CHARS " \t\n*?[{`$\\%#'\"|!<"
+    " # define SHELL_ESC_CHARS " \t\n*?[{`$\\%#'\"|!<>();&"
+    " # define BUFFER_ESC_CHARS " \t\n*?[`$\\%#'\"|!<"
 
-  "echo "Search: " .. cmd
+    let cmd = escape(cmd, "\t\n*[]`#!")
+    " let cmd = substitute(cmd, '\\\\', '\\', 'g')
+    " let cmd = substitute(cmd, '\[', '\\\[', 'g')
+    " let cmd = substitute(cmd, '\]', '\\\]', 'g')
 
-  execute cmd
-  " call search(pattern)
+    "echo "Search: " .. cmd
+
+    execute cmd
+    " call search(pattern)
+  endif
 else
   execute ".cc"
 endif
@@ -573,11 +578,11 @@ end
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "qf",
 	callback = function()
-    vim.cmd("setlocal nowrap")
-    local title = vim.fn.getqflist({ title = 0 }).title
-    if not title:match("CTags") then
-      return
-    end
+		vim.cmd("setlocal nowrap")
+		local title = vim.fn.getqflist({ title = 0 }).title
+		if not title:match("CTags") then
+			return
+		end
 
 		vim.keymap.set("n", "<CR>", function()
 			QuickfixEnter()
