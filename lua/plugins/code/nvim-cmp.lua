@@ -1,57 +1,89 @@
 return {
-  "hrsh7th/nvim-cmp",
-  event = { "BufNew" },
-  lazy = true,
-  dependencies = {
-    "L3MON4D3/LuaSnip",
-    "hrsh7th/cmp-nvim-lsp",
-    "hrsh7th/cmp-path",
-    "hrsh7th/cmp-buffer",
-  },
-  config = function()
-    local cmp = require("cmp")
-    cmp.setup({
-      snippet = {
-        expand = function(args)
-          require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
-        end,
-      },
-      mapping = {
-        ["<C-p>"] = cmp.mapping.select_prev_item(),
-        ["<C-n>"] = cmp.mapping.select_next_item(),
-        ["<C-e>"] = cmp.mapping.close(),
-        ["<CR>"] = cmp.mapping.confirm({
-          behavior = cmp.ConfirmBehavior.Insert,
-          select = true,
-        }),
-      },
-      -- Installed sources:
-      sources = {
-        { name = "path" }, -- file paths
-        { name = "nvim_lsp", keyword_length = 3 }, -- from language server
-        { name = "nvim_lsp_signature_help" }, -- display function signatures with current parameter emphasized
-        { name = "nvim_lua", keyword_length = 2 }, -- complete neovim's Lua runtime API such vim.lsp.*
-        { name = "buffer", keyword_length = 2 }, -- source current buffer
-        { name = "vsnip", keyword_length = 2 }, -- nvim-cmp source for vim-vsnip
-        { name = "calc" }, -- source for math calculation
-      },
-      window = {
-        completion = cmp.config.window.bordered(),
-        documentation = cmp.config.window.bordered(),
-      },
-      formatting = {
-        fields = { "menu", "abbr", "kind" },
-        format = function(entry, item)
-          local menu_icon = {
-            nvim_lsp = "λ",
-            vsnip = "⋗",
-            buffer = "Ω",
-            path = "🖫",
-          }
-          item.menu = menu_icon[entry.source.name]
-          return item
-        end,
-      },
-    })
-  end,
+	"hrsh7th/nvim-cmp",
+	event = { "BufNew" },
+	lazy = true,
+	dependencies = {
+		"L3MON4D3/LuaSnip",
+		"hrsh7th/cmp-nvim-lsp",
+		"hrsh7th/cmp-path",
+		"hrsh7th/cmp-buffer",
+	},
+	config = function()
+		local luasnip = require("luasnip")
+		local cmp = require("cmp")
+
+		cmp.setup({
+			snippet = {
+				expand = function(args)
+					require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
+				end,
+			},
+			mapping = {
+				["<C-n>"] = cmp.mapping(function(fallback)
+					if cmp.visible() then
+						cmp.select_next_item()
+					elseif luasnip.locally_jumpable(1) then
+						luasnip.jump(1)
+					else
+						fallback()
+					end
+				end),
+				["<C-p>"] = cmp.mapping(function(fallback)
+					if cmp.visible() then
+						cmp.select_prev_item()
+					elseif luasnip.locally_jumpable(-1) then
+						luasnip.jump(-1)
+					else
+						fallback()
+					end
+				end),
+				["<C-e>"] = cmp.mapping.close(),
+				["<CR>"] = cmp.mapping(function(fallback)
+					if cmp.get_active_entry() then
+						if cmp.visible() then
+							if luasnip.expandable() then
+								luasnip.expand()
+							else
+								cmp.confirm({
+									behavior = cmp.ConfirmBehavior.Insert,
+									select = false,
+								})
+							end
+						else
+							fallback()
+						end
+					else
+						fallback()
+					end
+				end),
+			},
+			-- Installed sources:
+			sources = {
+				{ name = "path" }, -- file paths
+				{ name = "nvim_lsp", keyword_length = 3 }, -- from language server
+				{ name = "nvim_lsp_signature_help" }, -- display function signatures with current parameter emphasized
+				{ name = "nvim_lua", keyword_length = 2 }, -- complete neovim's Lua runtime API such vim.lsp.*
+				{ name = "buffer", keyword_length = 2 }, -- source current buffer
+				{ name = "vsnip", keyword_length = 2 }, -- nvim-cmp source for vim-vsnip
+				{ name = "calc" }, -- source for math calculation
+			},
+			window = {
+				completion = cmp.config.window.bordered(),
+				documentation = cmp.config.window.bordered(),
+			},
+			formatting = {
+				fields = { "menu", "abbr", "kind" },
+				format = function(entry, item)
+					local menu_icon = {
+						nvim_lsp = "λ",
+						vsnip = "⋗",
+						buffer = "Ω",
+						path = "🖫",
+					}
+					item.menu = menu_icon[entry.source.name]
+					return item
+				end,
+			},
+		})
+	end,
 }
