@@ -16,15 +16,33 @@ if vim.g.use_lsp == 1 then
 			diagnostic = {
 				enable = false,
 			},
+			callhierarchy = {
+				enable = false,
+			},
+			code_action = {
+				enable = false,
+			},
+			definition = {
+				enable = false,
+			},
+			finder = {
+				enable = false,
+			},
+			interface = {
+				enable = false,
+			},
+			beacon = {
+				enable = false,
+			},
+			floaterm = {
+				enable = false,
+			},
 		},
 		dependencies = {
-			-- "nvim-treesitter/nvim-treesitter", -- optional
-			"nvim-tree/nvim-web-devicons", -- optional
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
 		},
 	}
 else
-	return {
-		"nvimdev/lspsaga.nvim",
-		lazy = true,
-	}
+	return {}
 end
