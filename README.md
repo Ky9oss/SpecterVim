@@ -10,14 +10,14 @@
     <br>
 </div>
 
-A personal Neovim setup built on Lazy.nvim with curated plugins. It's not a user-facing "Neovim distribution" like [LazyVim](https://github.com/LazyVim/LazyVim), but rather some configurations and extensions I use in my daily work.
+I am a multi-language programmer who regularly writes and audits code in many different languages (including C/C++, C#, Lua, Python, Shell, PowerShell, Rust, Java, Assembly, and more) across different environments (Linux and Windows). This project is a collection of the useful Neovim features, plugins, configurations, and customized tools I have gradually built up while using Neovim for cross-language and cross-platform development.
 
 ## Requirements
 - neovim >= 0.12
-- Git >= 2.19.0 (for partial clones support)
+- Git >= 2.19.0
 - luarocks >= 3.13.0
-- C compiler && Make (for treesitter parsers)
-- [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) >= 0.26.1
+- [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter) >= 0.26.1
+- [ctags-lsp](https://github.com/netmute/ctags-lsp) >= 0.11.0
 - [toml.lua](https://github.com/LebJe/toml.lua)
 - [tmux](https://github.com/tmux/tmux) (optional)
 - a [Nerd Font](https://www.nerdfonts.com/) (optional)
@@ -76,6 +76,3 @@ builder = "gcc"
 #   custom_command = "gcc $@ -o $bin/hello" 
 custom_command = "" 
 ```
-
-## Thanks To
-- https://github.com/ya2s/nvim-cursorline

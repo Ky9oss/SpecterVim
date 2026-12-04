@@ -42,8 +42,11 @@
 - To be determined
 
 ## About C
-### Auto completioon
+### Cmp
+- [ ] `<stdio.h>`
+- [ ] `#include`
 - [ ] macros in `stdlib.h` and so on
+
 
 ### Ctags
 - [ ] how to deal with token pasting(##). maybe a fuzzy matching which just drop all unknown token?
@@ -70,6 +73,9 @@
   - open new projects (Linux: fzf)
   - delete projects from lists
   - Return to homepage from current project, quit everything, restore env, and then open new projects
+
+### lazy.nvim
+- [ ] project-level classification instead of "ft = rust"
 
 ### Sesssion.vim
 - [ ] restore window size
@@ -127,8 +133,19 @@
 ### floaterm
 - [ ] Replace `\sh` with tmux float term
 
+### LSP
+- [ ] remains resident in the background
+
+### remote
+- [ ] open links in remote browser
+- [ ] remote compile
+- [ ] remote run & test
+
 ### Others
 - [ ] Sessions.vim never pushed
+
+### drop `toml`
+- [ ] Use lua table instead
 
 ## Keymaps
 - [ ] keymap to Quickfix Bar hide and replay

@@ -4,6 +4,21 @@ if vim.g.use_lsp == 1 then
 		lazy = true,
 		event = { "BufEnter" },
 		opts = {
+			ui = {
+				winbar_prefix = "",
+				border = "rounded",
+				devicon = true,
+				foldericon = true,
+				title = true,
+				expand = "⊞",
+				collapse = "⊟",
+				code_action = "", -- code_action = '💡',
+				lines = { "┗", "┣", "┃", "━", "┏" },
+				kind = nil,
+				button = { "", "" },
+				imp_sign = "󰳛 ",
+				use_nerd = true,
+			},
 			lightbulb = {
 				enable = false,
 			},
@@ -35,6 +50,9 @@ if vim.g.use_lsp == 1 then
 				enable = false,
 			},
 			floaterm = {
+				enable = false,
+			},
+			scroll_preview = {
 				enable = false,
 			},
 		},

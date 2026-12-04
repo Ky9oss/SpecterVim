@@ -5,11 +5,54 @@ require("utils.file")
 local project = require("project_nvim.project")
 local project_root = project.get_project_root()
 
+---@param callback fun(isp: table)
+function get_include_search_path(callback)
+	local isp = {}
+	if vim.g.is_windows == 1 then
+		-- TODO: windows
+		return isp
+	end
+
+	vim.system({ "gcc", "-E", "-Wp,-v", "-xc", "/dev/null" }, { text = true }, function(obj)
+		local found = false
+		local headers = {}
+		for line in obj.stderr:gmatch("[^\r\n]+") do
+			if found == true then
+				if nil ~= line:find("End of search list%.") then
+					headers = callback(isp)
+          -- TODO: add headers in nvim-cmp
+					print(vim.inspect(headers))
+				else
+					table.insert(isp, #isp + 1, vim.trim(line))
+				end
+			end
+			if found == false and nil ~= line:find("#include <%.%.%.> search starts here:") then
+				found = true
+			end
+		end
+	end)
+end
+
+---@param isp table include search path
+---@return table headers header files base names
+function get_headers(isp)
+	local headers = {}
+	for _, v in ipairs(isp) do
+		for name, type in vim.fs.dir(v, { depth = 2 }) do
+			if type == "file" then
+				table.insert(headers, #headers + 1, vim.fs.basename(name))
+			end
+		end
+	end
+	vim.list.unique(headers)
+	return headers
+end
+
 -- Get builder for c
 -- Priority: custom > autotools > Makefile
 --
--- @param use_toml boolean
--- @return string, string | nil
+---@param use_toml boolean
+---@return string, string | nil
 local function get_builder4c(use_toml)
 	local builder = "gcc" -- default
 	local builder_config_path = nil -- default
@@ -105,7 +148,7 @@ local function build(builder, builder_config_path)
 		if stat then -- file exists
 			if stat.mode % 128 >= 64 then -- mode is 12 bits int. owner: bits 8-6(rwx). x = 2^6 = 64
 				vim.bo.makeprg = "cd "
-          .. vim.fs.dirname(builder_config_path)
+					.. vim.fs.dirname(builder_config_path)
 					.. " && "
 					.. scriptpath
 					.. " "

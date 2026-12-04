@@ -1,3 +1,16 @@
+local tagfile_path
+if vim.g.project_root_path then
+	tagfile_path = vim.g.project_root_path .. "/tagfiles/c/tags"
+else
+	tagfile_path = "tagfiles/c/tags"
+end
+print(tagfile_path)
+vim.lsp.config("ctags_lsp", {
+	cmd = { "ctags-lsp", "--tagfile=" .. tagfile_path},
+	filetypes = { "c" },
+})
+vim.lsp.enable("ctags_lsp")
+
 if vim.g.use_lsp == 1 then
 	vim.lsp.config("*", {
 		capabilities = {
@@ -91,7 +104,7 @@ if vim.g.use_lsp == 1 then
 					library = {
 						vim.env.VIMRUNTIME,
 						"${3rd}/luv/library",
-						'${3rd}/busted/library'
+						"${3rd}/busted/library",
 						-- Depending on the usage, you might want to add additional paths
 						-- here.
 						-- '${3rd}/busted/library'

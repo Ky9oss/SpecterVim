@@ -32,6 +32,7 @@ require("lazy").setup({
 		{ import = "plugins.util" },
 		{ import = "plugins.code" },
 		{ import = "plugins.formatter" },
+		{ import = "plugins.cmp" },
 
 		{ import = "plugins.game" },
 		{ import = "plugins.note" },

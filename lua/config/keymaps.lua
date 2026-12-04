@@ -108,7 +108,7 @@ vim.keymap.set("n", "<leader>mr", function()
 end, { noremap = true, silent = true })
 
 -- vim-floaterm
-vim.keymap.set("t", "<leader><Esc>", "<C-\\><C-n>:q<CR>")
+-- vim.keymap.set("t", "<leader><Esc>", "<C-\\><C-n>:q<CR>")
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>")
 
 -- Assembly Explorer
