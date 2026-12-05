@@ -12,6 +12,8 @@ if vim.uv.fs_stat(tagfile_path) then -- exist
 	})
 	vim.lsp.enable("ctags_lsp")
   debug_print("Load tag files in ctags_lsp: " .. tagfile_path, 1)
+else
+  debug_print("Tag files not found: " .. tagfile_path, 1)
 end
 
 if vim.g.use_lsp == 1 then

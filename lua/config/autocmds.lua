@@ -1,4 +1,5 @@
 require("utils.lsp")
+require("utils.debug")
 -- local project = require("project_nvim.project")
 -- local project_root = project.get_project_root()
 
@@ -506,18 +507,14 @@ vim.api.nvim_create_autocmd({ "TextYankPost" }, {
 })
 
 -- Hook p for Shada
-if vim.g.debug == true then
-	vim.keymap.set("n", "p", function()
-		print("SpecterVim: hook p")
-		vim.cmd("rshada")
-		return "p"
-	end, { expr = true })
-else
-	vim.keymap.set("n", "p", function()
-		vim.cmd("rshada")
-		return "p"
-	end, { expr = true })
-end
+vim.keymap.set("n", "p", function()
+  -- WARN: This might cause the pasted content to be overwritten. 
+  -- If it happens, use @r to get origin pasted content.
+	vim.cmd("rshada")
+	debug_print("Read shada before paste", 1)
+	return "p"
+end, { expr = true })
+-- TODO: tmux-level event for rshada
 
 -- Enter quickfix items in previous window.
 local function QuickfixEnter()

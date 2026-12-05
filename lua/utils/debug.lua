@@ -3,6 +3,10 @@
 --- @param level number log level
 --- @return nil
 function debug_print(message, level)
+	if vim.g.debug == false then
+		return
+	end
+
 	--[[ vim.log.levels = {
     DEBUG = 1,
     ERROR = 4,
@@ -12,8 +16,9 @@ function debug_print(message, level)
     WARN = 3,
   } ]]
 	info = debug.getinfo(2, "Sl")
-	vim.notify(string.format("^_^ %s:%d\nMessage: %s", info.source, info.currentline, message), level)
+	vim.notify(string.format("^_^ %s:%d\n\t%s\n", info.source, info.currentline, message), level)
 end
+
 
 -- vim.api.nvim_create_augroup("DEBUG", { clear = true })
 -- vim.api.nvim_create_user_command("SpecterDebug", function(opts)

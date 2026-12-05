@@ -1,4 +1,6 @@
-if vim.g.debug== false then
+local DEBUG = false
+
+if DEBUG == false then
 	return {
 		"numToStr/Comment.nvim",
 		lazy = false,
