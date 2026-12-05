@@ -68,16 +68,20 @@ function exec_bash_command(cmd, cwd, on_result)
 	vim.system(split_respect_double_quotes(cmd), { text = true, cwd = cwd }, function(obj)
 		if obj.code == 0 then
 			if obj.stdout ~= nil and obj.stdout:gsub("^%s*(.-)%s*$", "%1") ~= "" then
-				vim.notify("[Command]\n" .. cmd .. "\n[STDOUT]\n" .. obj.stdout)
+				vim.schedule(function()
+					debug_print("[Command]\n" .. cmd .. "\n[STDOUT]\n" .. obj.stdout)
+				end)
 			end
 			if on_result then
 				on_result(true)
 			end
 		else
-			vim.notify(
-				"[Command]\n" .. cmd .. "\n[STDERR(code:" .. obj.code .. ")]" .. obj.stderr,
-				vim.log.levels.ERROR
-			)
+			vim.schedule(function()
+				debug_print(
+					"[Command]\n" .. cmd .. "\n[STDERR(code:" .. obj.code .. ")]" .. obj.stderr,
+					vim.log.levels.ERROR
+				)
+			end)
 			if on_result then
 				on_result(false)
 			end
