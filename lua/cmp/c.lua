@@ -2,6 +2,7 @@ require("utils.debug")
 
 local M = {}
 M.headers = {}
+M.source_name = "custom_c"
 
 local function custom_c_source(headers)
 	local source = {}
@@ -25,12 +26,13 @@ local function custom_c_source(headers)
 		return "utf-8"
 	end
 
-	---Return the keyword pattern for triggering completion (optional).
+	---WARN：该函数用于判断：光标前面哪一段文字，算是‘正在补全的词’。
+	---比如`#include <std|`中的`std`（`|`代表光标，[[\k\+]]）
 	---If this is omitted, nvim-cmp will use a default keyword pattern. See |cmp-config.completion.keyword_pattern|.
 	---@return string
-	-- function source:get_keyword_pattern()
-	-- 	return [[\k\+]]
-	-- end
+	function source:get_keyword_pattern()
+		return [[\k\+]]
+	end
 
 	---Return trigger characters for triggering completion (optional).
 	function source:get_trigger_characters()
@@ -41,12 +43,15 @@ local function custom_c_source(headers)
 	---@param params cmp.SourceCompletionApiParams
 	---@param callback fun(response: lsp.CompletionResponse|nil)
 	function source:complete(params, callback)
-		local items = {}
-		for _, v in ipairs(M.headers) do
-			local item = { label = v, kind = require("cmp").lsp.CompletionItemKind.Text }
-			table.insert(items, #items + 1, item)
+		local line = params.context.cursor_before_line
+		if line:match("#include%s*<[^>]*$") then
+			local items = {}
+			for _, v in ipairs(M.headers) do
+				local item = { label = v, kind = require("cmp").lsp.CompletionItemKind.Module }
+				table.insert(items, #items + 1, item)
+			end
+			callback(items)
 		end
-		callback(items)
 	end
 
 	---Resolve completion item (optional). This is called right before the completion is about to be displayed.
@@ -64,8 +69,8 @@ local function custom_c_source(headers)
 		callback(completion_item)
 	end
 
-	---Register your source to nvim-cmp.
-	require("cmp").register_source("custom_c", source)
+	---Register source to nvim-cmp.
+	require("cmp").register_source(M.source_name, source)
 end
 
 ---@param isp table include search path
@@ -111,11 +116,5 @@ function M.register_c_headers()
 	end)
 
 	custom_c_source(M.headers)
-	local cmp = require("cmp")
-	cmp.setup.filetype("c", {
-		sources = cmp.config.sources({
-			{ name = "custom_c" },
-		}),
-	})
 end
 return M

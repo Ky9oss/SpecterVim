@@ -18,6 +18,7 @@ I am a multi-language programmer who regularly writes and audits code in many di
 - luarocks >= 3.13.0
 - [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter) >= 0.26.1
 - [ctags-lsp](https://github.com/netmute/ctags-lsp) >= 0.11.0
+- [jsregexp](https://github.com/kmarius/jsregexp) >= 0.3.1
 - [toml.lua](https://github.com/LebJe/toml.lua)
 - [tmux](https://github.com/tmux/tmux) (optional)
 - a [Nerd Font](https://www.nerdfonts.com/) (optional)

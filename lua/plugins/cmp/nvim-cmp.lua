@@ -13,6 +13,21 @@ return {
 		local luasnip = require("luasnip")
 		local cmp = require("cmp")
 
+		require("cmp.c").register_c_headers()
+		require("cmp.luasnip").register_luasnip()
+
+    -- setup priority: filetype > global
+		cmp.setup.filetype("c", {
+			sources = cmp.config.sources({
+				{ name = require("cmp.c").source_name },
+				{ name = require("cmp.luasnip").source_name },
+				{ name = "nvim_lsp", keyword_length = 3 },
+				{ name = "buffer", keyword_length = 2 },
+				{ name = "path" }, -- file paths
+			}),
+		})
+
+    -- Global setup
 		cmp.setup({
 			snippet = {
 				expand = function(args)
@@ -58,13 +73,13 @@ return {
 					end
 				end),
 			},
-			-- Installed sources:
 			sources = {
-				{ name = "path" }, -- file paths
+				{ name = require("cmp.luasnip").source_name },
 				{ name = "nvim_lsp", keyword_length = 3 }, -- from language server
 				{ name = "nvim_lsp_signature_help" }, -- display function signatures with current parameter emphasized
 				{ name = "nvim_lua", keyword_length = 2 }, -- complete neovim's Lua runtime API such vim.lsp.*
 				{ name = "buffer", keyword_length = 2 }, -- source current buffer
+				{ name = "path" }, -- file paths
 			},
 			window = {
 				completion = cmp.config.window.bordered(),
@@ -75,7 +90,6 @@ return {
 				format = function(entry, item)
 					local menu_icon = {
 						nvim_lsp = "λ",
-						vsnip = "⋗",
 						buffer = "Ω",
 						path = "🖫",
 					}
@@ -84,7 +98,5 @@ return {
 				end,
 			},
 		})
-
-		require("cmp.c").register_c_headers()
 	end,
 }
