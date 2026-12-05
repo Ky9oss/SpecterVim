@@ -69,7 +69,7 @@ function exec_bash_command(cmd, cwd, on_result)
 		if obj.code == 0 then
 			if obj.stdout ~= nil and obj.stdout:gsub("^%s*(.-)%s*$", "%1") ~= "" then
 				vim.schedule(function()
-					debug_print("[Command]\n" .. cmd .. "\n[STDOUT]\n" .. obj.stdout)
+					debug_print("[Command]\n" .. cmd .. "\n[STDOUT]\n" .. obj.stdout, 2)
 				end)
 			end
 			if on_result then
