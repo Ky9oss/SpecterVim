@@ -1,15 +1,18 @@
+require("utils.debug")
 local tagfile_path
 if vim.g.project_root_path then
 	tagfile_path = vim.g.project_root_path .. "/tagfiles/c/tags"
 else
 	tagfile_path = "tagfiles/c/tags"
 end
-print(tagfile_path)
-vim.lsp.config("ctags_lsp", {
-	cmd = { "ctags-lsp", "--tagfile=" .. tagfile_path},
-	filetypes = { "c" },
-})
-vim.lsp.enable("ctags_lsp")
+if vim.uv.fs_stat(tagfile_path) then -- exist
+	vim.lsp.config("ctags_lsp", {
+		cmd = { "ctags-lsp", "--tagfile=" .. tagfile_path },
+		filetypes = { "c" },
+	})
+	vim.lsp.enable("ctags_lsp")
+  debug_print("Load tag files in ctags_lsp: " .. tagfile_path, 1)
+end
 
 if vim.g.use_lsp == 1 then
 	vim.lsp.config("*", {

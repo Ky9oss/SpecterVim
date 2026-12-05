@@ -16,7 +16,7 @@ return {
 		cmp.setup({
 			snippet = {
 				expand = function(args)
-					require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
+					require("luasnip").lsp_expand(args.body)
 				end,
 			},
 			mapping = {
@@ -38,7 +38,7 @@ return {
 						fallback()
 					end
 				end),
-				["<C-e>"] = cmp.mapping.close(),
+				["<C-e>"] = cmp.mapping.abort(),
 				["<CR>"] = cmp.mapping(function(fallback)
 					if cmp.get_active_entry() then
 						if cmp.visible() then
@@ -84,5 +84,7 @@ return {
 				end,
 			},
 		})
+
+		require("cmp.c").register_c_headers()
 	end,
 }

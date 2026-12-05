@@ -4,4 +4,3 @@ if not chunk then
     error(err)
 end
 chunk()
-vim.inspect(get_include_search_path(get_headers))
