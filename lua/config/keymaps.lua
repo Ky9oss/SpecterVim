@@ -1,5 +1,6 @@
 require("utils.buffer")
 require("utils.shell")
+require("utils.debug")
 
 -- Copy
 if vim.g.copy_to_system == 1 then
@@ -16,7 +17,6 @@ vim.keymap.set("i", "<C-h>", "<Left>", { noremap = true, silent = true })
 vim.keymap.set("i", "<C-j>", "<Down>", { noremap = true, silent = true })
 vim.keymap.set("i", "<C-k>", "<Up>", { noremap = true, silent = true })
 vim.keymap.set("i", "<C-l>", "<Right>", { noremap = true, silent = true })
-
 
 -- TODO: Fix bug: empty output in Command-Mode
 vim.keymap.set("c", "<C-h>", "<Left>", { noremap = true, silent = true })
@@ -162,7 +162,7 @@ function QuickfixCtags(tags)
 		tag.kind = tag.kind and tag.kind or ""
 		tag.cmd = tag.cmd and tag.cmd or ""
 		for _, f in ipairs(fields_display) do
-			-- We sometimes get tables in different format.
+			-- Sometimes we get tables in different format.
 			-- Here we just drop them if they are different from the first element in vim.fn.taglist.
 			-- In the future, we might add mutiple tables in single quickfix.
 			-- Currently, it's a good choice to drop them.
@@ -224,7 +224,7 @@ local function LoadCtags()
 	vim.o.tags = ""
 
 	local filetypes = {
-		["c"] = function()
+		["c_cpp"] = function()
 			if vim.g.project_root_path then
 				vim.o.tags = vim.o.tags .. vim.g.project_root_path .. "/tagfiles/c/tags,"
 			else
@@ -270,12 +270,15 @@ local function LoadCtags()
 	local ft = vim.bo[vim.api.nvim_get_current_buf()].filetype
 	if ft == "automake" or ft == "autoconf" then
 		ft = "autotools"
+	elseif ft == "c" or ft == "cpp" then
+		ft = "c_cpp"
 	end
 
 	-- local ext = vim.fn.expand('%:e')
 	if filetypes[ft] then
 		filetypes[ft]()
 	else
+		debug_print("LoadCtags: Unknown filetype " .. ft, 1)
 		if vim.g.project_root_path then
 			vim.o.tags = vim.o.tags .. vim.g.project_root_path .. "/tagfiles/**/tags,"
 		else
@@ -293,10 +296,16 @@ end, { expr = true })
 vim.keymap.set("n", "g]", function()
 	LoadCtags()
 
-	local tags = vim.fn.taglist(vim.fn.expand("<cword>"))
+	-- Precise search
+	local tags = vim.fn.taglist("^" .. vim.fn.expand("<cword>") .. "$")
+
+	-- Fuzzy search
+	-- local tags = vim.fn.taglist(vim.fn.expand("<cword>"))
+
 	if #tags == 0 then
-		vim.notify("Tag not found")
+		debug_print("Tag not found: " .. vim.fn.expand("<cword>"), 4)
 	else
+		debug_print("Tags: " .. vim.inspect(tags), 1)
 		QuickfixCtags(tags)
 	end
 end, { desc = "Open quickfix for ctags lists in normal mode" })
@@ -305,10 +314,14 @@ vim.keymap.set("v", "g]", function()
 	LoadCtags()
 
 	vim.cmd('normal! "vy')
-	local tags = vim.fn.taglist(vim.fn.getreg("v"))
+
+	-- Precise search
+	local tags = vim.fn.taglist("^" .. vim.fn.getreg("v") .. "$")
+
 	if #tags == 0 then
-		vim.notify("Tag not found")
+		debug_print("Tag not found: " .. vim.fn.expand("<cword>"), 4)
 	else
+		debug_print("Tags: " .. vim.inspect(tags), 1)
 		QuickfixCtags(tags)
 	end
 end, { desc = "Open quickfix for ctags lists in visual mode" })
@@ -466,4 +479,3 @@ end, { noremap = true, silent = true })
 vim.keymap.set("n", "<leader>tr", function()
 	vim.cmd("NvimTreeToggle")
 end, { noremap = true, silent = true })
-

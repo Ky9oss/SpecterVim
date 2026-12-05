@@ -354,16 +354,12 @@ end, { desc = "Get assembly for current buffer.", nargs = "+" })
 -- Generate Ctags
 -- Usage: GenCtags c make
 vim.api.nvim_create_user_command("GenCtags", function(opts)
+	local scriptpath = vim.fn.stdpath("config") .. "/scripts/ctags/generator.sh"
+	local params = opts.fargs or { "c" }
 	if vim.g.project_root_path then
-		local params = opts.fargs or { "c" }
-		local scriptpath = vim.fn.stdpath("config") .. "/scripts/ctags/generator.sh"
 		exec_bash_scripts(scriptpath, params, vim.g.project_root_path)
 	else
-		vim.notify(
-			[=[GenCtags: This file must in a project.
-		  Use `git init` in your project's root path to initialize a project]=],
-			vim.log.levels.ERROR
-		)
+		exec_bash_scripts(scriptpath, params, ".")
 	end
 end, { desc = "Generate Ctags", nargs = "+" })
 
@@ -453,21 +449,21 @@ vim.api.nvim_create_user_command("TSInstallAll", function()
 		"java",
 		"javadoc",
 		"javascript",
-    "jq",
-    "json",
+		"jq",
+		"json",
 		"kotlin",
 		"latex",
-    "llvm",
+		"llvm",
 		"lua",
 		"luadoc",
 		"make",
 		"markdown",
 		"markdown_inline",
 		"nasm",
-    "nginx",
-    "nim",
-    "perl",
-    "php",
+		"nginx",
+		"nim",
+		"perl",
+		"php",
 		"powershell",
 		"python",
 		"requirements",
@@ -476,7 +472,7 @@ vim.api.nvim_create_user_command("TSInstallAll", function()
 		"sql",
 		"svelte",
 		"strace",
-    "swift",
+		"swift",
 		"toml",
 		"typescript",
 		"tsx",

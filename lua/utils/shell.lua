@@ -1,4 +1,5 @@
 require("utils.str")
+require("utils.debug")
 
 -- Exec bash scripts
 --
@@ -21,13 +22,17 @@ function exec_bash_scripts(scriptpath, params, cwd)
 					vim.system(vim.split(run_command, "%s+"), { text = true, cwd = cwd }, function(obj)
 						if obj.code == 0 then
 							if obj.stdout ~= nil and obj.stdout:gsub("^%s*(.-)%s*$", "%1") ~= "" then
-								vim.notify("[Command]\n" .. run_command .. "\n[STDOUT]\n" .. obj.stdout)
+								vim.schedule(function()
+									debug_print("[Command]\n" .. run_command .. "\n[STDOUT]\n" .. obj.stdout, 2)
+								end)
 							end
 						else
-							vim.notify(
-								"[Command]\n" .. run_command .. "\n[STDERR(code:" .. obj.code .. ")]" .. obj.stderr,
-								vim.log.levels.ERROR
-							)
+							vim.schedule(function()
+								debug_print(
+									"[Command]\n" .. run_command .. "\n[STDERR(code:" .. obj.code .. ")]" .. obj.stderr,
+									4
+								)
+							end)
 						end
 					end)
 				end
@@ -37,13 +42,17 @@ function exec_bash_scripts(scriptpath, params, cwd)
 			vim.system(vim.split(run_command, "%s+"), { text = true, cwd = cwd }, function(obj)
 				if obj.code == 0 then
 					if obj.stdout ~= nil and obj.stdout:gsub("^%s*(.-)%s*$", "%1") ~= "" then
-						vim.notify("[Command]\n" .. run_command .. "\n[STDOUT]\n" .. obj.stdout)
+						vim.schedule(function()
+							debug_print("[Command]\n" .. run_command .. "\n[STDOUT]\n" .. obj.stdout, 2)
+						end)
 					end
 				else
-					vim.notify(
-						"[Command]\n" .. run_command .. "\n[STDERR(code:" .. obj.code .. ")]" .. obj.stderr,
-						vim.log.levels.ERROR
-					)
+					vim.schedule(function()
+						debug_print(
+							"[Command]\n" .. run_command .. "\n[STDERR(code:" .. obj.code .. ")]" .. obj.stderr,
+							4
+						)
+					end)
 				end
 			end)
 		end

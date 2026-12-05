@@ -17,7 +17,6 @@ return {
 	---@module "conform"
 	---@type conform.setupOpts
 	opts = {
-		-- Define your formatters
 		formatters_by_ft = {
 			-- python = function(bufnr)
 			--   if require("conform").get_formatter_info("ruff", bufnr).available then

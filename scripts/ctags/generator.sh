@@ -86,6 +86,11 @@ for lang in "$@"; do
       --fields=+iaSK \
       --extras=+q \
       --totals=yes \
+      --sort=yes \
+      --languages=C \
+      --langmap=C:.c.h \
+      --exclude=.git \
+      --exclude=build \
       $CTAGS_FLAGS \
       --tag-relative=no \
       -f $C_CTAGS \
@@ -164,4 +169,3 @@ for lang in "$@"; do
     ;;
   esac
 done
-

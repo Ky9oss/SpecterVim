@@ -1,3 +1,6 @@
+-- THANKS TO: 
+-- https://github.com/saadparwaiz1/luasnip
+
 local M = {}
 M.source_name = "luasnip"
 
@@ -203,4 +206,3 @@ end
 
 return M
 
--- THANKS TO https://github.com/saadparwaiz1/luasnip

@@ -1,5 +1,5 @@
 --- Print debug informations
---- @param message string
+--- @param message string log message
 --- @param level number log level
 --- @return nil
 function debug_print(message, level)
@@ -15,10 +15,13 @@ function debug_print(message, level)
     TRACE = 0,
     WARN = 3,
   } ]]
+	local formatted_message = ""
+	for line in message:gmatch("[^\r\n]+") do
+		formatted_message = formatted_message .. "\t" .. line .. "\n"
+	end
 	info = debug.getinfo(2, "Sl")
-	vim.notify(string.format("^_^ %s:%d\n\t%s\n", info.source, info.currentline, message), level)
+	vim.notify(string.format("^_^ %s:%d\n%s\n", info.source, info.currentline, formatted_message), level)
 end
-
 
 -- vim.api.nvim_create_augroup("DEBUG", { clear = true })
 -- vim.api.nvim_create_user_command("SpecterDebug", function(opts)

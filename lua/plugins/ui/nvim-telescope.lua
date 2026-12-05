@@ -26,7 +26,7 @@ return {
 				{ noremap = true, silent = true }
 			)
 			vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<cr>")
-			vim.keymap.set("n", "<leader>fh", "<cmd>Telescope help_tags<cr>")
+			-- vim.keymap.set("n", "<leader>fh", "<cmd>Telescope help_tags<cr>")
 
 			vim.keymap.set(
 				"n",

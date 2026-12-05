@@ -45,18 +45,31 @@
 ### Cmp
 - [x] `<stdio.h>`
 - [x] macros
-- [ ] remove useless cmp from ctags-lsp
+- [x] snippet
 - [ ] `#include`
+- [ ] optimize ctags to become just like LSP
+  - [ ] remove useless cmp from ctags-lsp
+  - [ ] Funcitons
+  - [ ] Macros
 
 
 ### Ctags
-- [ ] how to deal with token pasting(##). maybe a fuzzy matching which just drop all unknown token?
+- [ ] Fix bug: `C-]` didn't find tags(printf) but `g]` found
+- [ ] Feature: project-level LoadCtags
+- [ ] Refactor: change `generator.sh` to lua
 - [ ] support locate in AssemblyExplorer
 - [ ] support function-like macro such as `pow` in `/usr/include/bits/mathcalls.h`
 - [x] support `makefile` in ctags
 - [x] support GNU Manual
+- [ ] how to deal with token pasting(##). maybe a fuzzy matching which just drop all unknown token?
 
 ## Plugins
+
+### big file
+- [x] solve the lagging in big files
+
+### message window
+- [ ] locate in this window to copy data
 
 ### jump
 - [ ] a jump plugin
@@ -80,6 +93,7 @@
 
 ### Sesssion.vim
 - [ ] restore window size
+
 
 ### auto-switch srf
 - [ ] Auto-switch Input Method

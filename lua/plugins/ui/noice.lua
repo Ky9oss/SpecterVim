@@ -1,5 +1,6 @@
-local ENABLE = true
+local ENABLE = false
 
+-- DISABLE: This pulgin have conflict with others
 if ENABLE == false then
 	return {}
 else
