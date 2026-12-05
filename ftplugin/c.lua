@@ -5,7 +5,6 @@ require("utils.file")
 local project = require("project_nvim.project")
 local project_root = project.get_project_root()
 
-
 -- Get builder for c
 -- Priority: custom > autotools > Makefile
 --
@@ -219,3 +218,21 @@ vim.keymap.set("n", "<leader>rv", function()
 	exec_bash_scripts(executable_path)
 end, { buffer = true, desc = "Run C Program with Tmux" })
 
+-- autopairs
+local npairs = require("nvim-autopairs")
+local Rule = require("nvim-autopairs.rule")
+local cond = require("nvim-autopairs.conds")
+
+npairs.add_rule(Rule("<", ">", {
+		-- avoid conflict with nvim-ts-autotag
+		"-html",
+		"-javascriptreact",
+		"-typescriptreact",
+	})
+	:with_pair(
+		-- #include <stdio.h>
+		cond.before_regex("#include%s+$", -1)
+	)
+	:with_move(function(opts)
+		return opts.char == ">"
+	end))

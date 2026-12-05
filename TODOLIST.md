@@ -43,9 +43,10 @@
 
 ## About C
 ### Cmp
-- [ ] `<stdio.h>`
+- [x] `<stdio.h>`
+- [x] macros
+- [ ] remove useless cmp from ctags-lsp
 - [ ] `#include`
-- [ ] macros in `stdlib.h` and so on
 
 
 ### Ctags

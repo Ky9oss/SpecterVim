@@ -515,6 +515,7 @@ vim.keymap.set("n", "p", function()
 	return "p"
 end, { expr = true })
 -- TODO: tmux-level event for rshada
+-- IPC between tmux and neovim
 
 -- Enter quickfix items in previous window.
 local function QuickfixEnter()
