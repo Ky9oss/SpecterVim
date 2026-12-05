@@ -1,4 +1,5 @@
 require("utils.buffer")
+require("utils.debug")
 require("utils.remote")
 require("utils.shell")
 
@@ -9,10 +10,14 @@ require("utils.shell")
 -- Example: :GitPush this is a commit infomation
 vim.api.nvim_create_user_command("GitPush", function(opts)
 	if opts.args == nil then
-		vim.notify("GitPush need 1 argument at least.", vim.log.levels.ERROR)
+		vim.schedule(function()
+			debug_print("GitPush need 1 argument at least.", 4)
+		end)
 	else
 		if vim.g.project_root_path == nil then
-			vim.notify("Can't find the project's root path", vim.log.levels.ERROR)
+			vim.schedule(function()
+				debug_print("Can't find the project's root path", 4)
+			end)
 		else
 			if vim.g.is_windows == 1 then
 				-- Windows with proxychains
@@ -40,12 +45,16 @@ vim.api.nvim_create_user_command("GitPush", function(opts)
 					"main",
 				}, { text = true }, function(obj)
 					if obj.code == 0 then
-						vim.notify("STDOUT:" .. obj.stdout)
+						vim.schedule(function()
+							debug_print(("STDOUT:" .. obj.stdout), 2)
+						end)
 					else
-						vim.notify(
-							"[" .. obj.code .. "] " .. "GitPush Failed! STDERR: " .. obj.stderr,
-							vim.log.levels.ERROR
-						)
+						vim.schedule(function()
+							debug_print(
+								"[" .. obj.code .. "] " .. "GitPush Failed! STDERR: " .. obj.stderr,
+								vim.log.levels.ERROR
+							)
+						end)
 					end
 				end)
 			else
