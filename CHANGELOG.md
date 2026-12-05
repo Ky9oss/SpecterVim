@@ -1,3 +1,5 @@
+**DROPPED: This changelog has dropped**
+
 # 2026-1-21
 
 ## Features
