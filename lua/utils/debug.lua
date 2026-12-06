@@ -22,22 +22,3 @@ function debug_print(message, level)
 	info = debug.getinfo(2, "Sl")
 	vim.notify(string.format("^_^ %s:%d\n%s\n", info.source, info.currentline, formatted_message), level)
 end
-
--- vim.api.nvim_create_augroup("DEBUG", { clear = true })
--- vim.api.nvim_create_user_command("SpecterDebug", function(opts)
--- 	vim.api.nvim_create_autocmd({ "CursorHold" }, {
--- 		group = "DEBUG",
--- 		callback = function(args)
--- 			print("DEBUG: Buf Event:", args.event, args.buf)
--- 		end,
--- 	})
--- end, { desc = "Get events", nargs = "?" })
-
--- Hook paste for Shada
--- vim.paste = (function(overridden)
--- 	return function(lines, phase)
--- 		print("SpecterVim: hook paste")
--- 		vim.cmd("rshada")
--- 		return overridden(lines, phase)
--- 	end
--- end)(vim.paste)

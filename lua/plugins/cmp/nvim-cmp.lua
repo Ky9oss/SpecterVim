@@ -16,18 +16,7 @@ return {
 		require("cmp.c").register_c_headers()
 		require("cmp.luasnip").register_luasnip()
 
-    -- setup priority: filetype > global
-		cmp.setup.filetype("c", {
-			sources = cmp.config.sources({
-				{ name = require("cmp.c").source_name },
-				{ name = require("cmp.luasnip").source_name },
-				{ name = "nvim_lsp", keyword_length = 3 },
-				{ name = "buffer", keyword_length = 2 },
-				{ name = "path" }, -- file paths
-			}),
-		})
-
-    -- Global setup
+		-- Global setup
 		cmp.setup({
 			snippet = {
 				expand = function(args)
@@ -36,6 +25,7 @@ return {
 			},
 			mapping = {
 				["<C-n>"] = cmp.mapping(function(fallback)
+					debug_print("nvim-cmp: C-n", 1)
 					if cmp.visible() then
 						cmp.select_next_item()
 					elseif luasnip.locally_jumpable(1) then
@@ -97,6 +87,44 @@ return {
 					return item
 				end,
 			},
+		})
+
+		-- setup priority: filetype > global
+		cmp.setup.filetype("c", {
+			sources = cmp.config.sources({
+				{ name = require("cmp.c").source_name, priority = 100 },
+				{ name = require("cmp.luasnip").source_name, priority = 10 },
+				{
+					name = "nvim_lsp",
+					keyword_length = 3,
+					priority = 20,
+					option = {
+						ctags_lsp = {
+							keyword_pattern = [=[[\k\+]]=],
+						},
+					},
+				},
+				{ name = "path", priority = 5 }, -- file paths
+				{ name = "buffer", keyword_length = 2, priority = 1 },
+			}),
+		})
+
+		cmp.setup.filetype("cpp", {
+			sources = cmp.config.sources({
+				{ name = require("cmp.c").source_name, priority = 100 },
+				{
+					name = require("cmp.luasnip").source_name,
+					priority = 10,
+					option = {
+						ctags_lsp = {
+							keyword_pattern = [=[[\k\+]]=],
+						},
+					},
+				},
+				{ name = "nvim_lsp", keyword_length = 2, priority = 20 },
+				{ name = "path", priority = 5 }, -- file paths
+				{ name = "buffer", keyword_length = 2, priority = 1 },
+			}),
 		})
 	end,
 }

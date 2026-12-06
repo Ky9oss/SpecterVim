@@ -7,37 +7,42 @@ return {
 		-- keywords recognized as todo comments
 		keywords = {
 			FIX = {
-        icon = "",
+				icon = "",
 				-- icon = " ",
 				color = "error",
 				alt = { "FIXME", "BUG", "FIXIT", "ISSUE" },
 				-- signs = false, -- configure signs for some keywords individually
 			},
 			TODO = {
-        icon = "",
+				icon = "",
 				-- icon = " ",
 				color = "info",
 			},
 			HACK = {
-        icon = "",
+				icon = "",
 				-- icon = " ",
 				color = "error",
 				alt = { "CRACK" },
 			},
 			WARN = {
-        icon = "",
+				icon = "",
 				-- icon = " ",
 				color = "warning",
 				alt = { "WARNING", "XXX" },
 			},
 			PERF = {
-        icon = "",
+				icon = "",
 				-- icon = " ",
 				alt = { "OPTIM", "PERFORMANCE", "OPTIMIZE" },
 			},
-			-- NOTE = { icon = " ", color = "hint", alt = { "INFO" } },
+			NOTE = {
+				icon = "",
+				-- icon = " ",
+				color = "hint",
+				alt = { "INFO" },
+			},
 			TEST = {
-        icon = "",
+				icon = "",
 				-- icon = "⏲ ",
 				color = "test",
 				alt = { "TESTING", "PASSED", "FAILED" },

@@ -42,15 +42,18 @@
 - To be determined
 
 ## About C
-### Cmp
+### cmp
 - [x] `<stdio.h>`
 - [x] macros
 - [x] snippet
 - [ ] `#include`
 - [ ] optimize ctags to become just like LSP
-  - [ ] remove useless cmp from ctags-lsp
   - [ ] Funcitons
   - [ ] Macros
+  - [ ] Remove redunadancy: resolve projects' structures and get functions/macros/xxx in specific files without redundancy (*It's almost a LSP!*)
+    - [ ] Makefile/Autotools/Cmake/xxx
+    - [ ] resolve #include chain
+- [ ] cmp-nvim-lsp: cmp does not trigger lsp cmp before type `C-n`
 
 
 ### Ctags
