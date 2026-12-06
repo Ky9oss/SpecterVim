@@ -3,7 +3,7 @@
 --- @param level number log level
 --- @return nil
 function debug_print(message, level)
-	if vim.g.debug == false then
+	if vim.g.debug == false and level <= 1 then
 		return
 	end
 
