@@ -13,9 +13,9 @@ function M.git_auto_update()
 			"fetch",
 			"https://github.com/Ky9oss/SpecterVim",
 		}, { text = true, cwd = vim.g.project_root_path }, function(obj)
-			if obj.code == 0 and obj.stderr == "" then
+			if obj.code == 0 then
 				vim.system({ "git", "status" }, { text = true, cwd = vim.g.project_root_path }, function(obj)
-					if obj.code == 0 and obj.stderr == "" then
+					if obj.code == 0 then
 						if
 							nil ~= obj.stdout
 							and nil == string.find(obj.stdout, "Your branch is up to date with", 1, true)
