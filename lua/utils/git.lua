@@ -35,7 +35,7 @@ function M.git_auto_update()
 										else
 											vim.schedule(function()
 												debug_print(
-													"\nGit pull error(code:" .. obj.code .. ")" .. obj.stderr,
+													"Git pull error(code:" .. obj.code .. ")" .. obj.stderr .. "\n",
 													vim.log.levels.ERROR
 												)
 											end)
@@ -44,13 +44,13 @@ function M.git_auto_update()
 								)
 							else
 								vim.schedule(function()
-									debug_print("Git: Your branch is up to date.", 1)
+									debug_print("Git: Your branch is up to date.\n", 1)
 								end)
 							end
 						else
 							vim.schedule(function()
 								debug_print(
-									"[" .. obj.code .. "] " .. "Failed! STDERR: " .. obj.stderr,
+									"[" .. obj.code .. "] " .. "Failed! STDERR: " .. obj.stderr .. "\n",
 									vim.log.levels.ERROR
 								)
 							end)
@@ -58,7 +58,7 @@ function M.git_auto_update()
 					end)
 				else
 					vim.schedule(function()
-						debug_print("[" .. obj.code .. "] " .. "Failed! STDERR: " .. obj.stderr, vim.log.levels.ERROR)
+						debug_print("[" .. obj.code .. "] " .. "Failed! STDERR: " .. obj.stderr .. "\n", vim.log.levels.ERROR)
 					end)
 				end
 			end
