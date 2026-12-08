@@ -7,7 +7,7 @@ function M.git_auto_update()
 		end)
 	else
 		vim.system(
-			{ "proxychains", "-q", "git", "fetch", "https://github.com/Ky9oss/SpecterVim" },
+			{ "proxychains", "-q", "git", "fetch", "origin" },
 			{ text = true, cwd = vim.g.project_root_path },
 			function(obj)
 				if obj.code == 0 then
