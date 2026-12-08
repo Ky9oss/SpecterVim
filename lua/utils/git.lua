@@ -3,7 +3,7 @@ M = {}
 function M.git_auto_update()
 	if vim.g.project_root_path == nil then
 		vim.schedule(function()
-			debug_print("Can't find the project's root path", 4)
+			debug_print("Failed to find the project's root path", 4)
 		end)
 	else
 		vim.system(
