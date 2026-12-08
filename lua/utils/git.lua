@@ -10,9 +10,9 @@ function M.git_auto_update()
       -- stylua: ignore
 			vim.system({
 				-- "cmd", "/c", "cd", vim.g.project_root_path, "&&",
-				"proxychains", "-q", "git", "fetch", "origin", "&&", "git", "status",
+				"proxychains", "-q", "git", "fetch", "https://github.com/Ky9oss/SpecterVim", "&&", "git", "status",
 			}, { text = true, cwd = vim.g.project_root_path }, function(obj)
-				if obj.code == 0 then
+				if obj.code == 0 and obj.stderr == nil then
 					if
 						nil ~= obj.stdout
 						and nil == string.find(obj.stdout, "Your branch is up to date with", 1, true)
@@ -54,7 +54,7 @@ function M.git_auto_update()
 		else
 			local cwd = vim.g.project_root_path
 
-			vim.system({ "proxychains", "-q", "git", "fetch", "origin" }, { text = true, cwd = cwd }, function(obj)
+			vim.system({ "proxychains", "-q", "git", "fetch", "https://github.com/Ky9oss/SpecterVim" }, { text = true, cwd = cwd }, function(obj)
 				if obj.code == 0 then
 					vim.system({ "git", "status" }, { text = true, cwd = cwd }, function(obj)
 						if obj.code == 0 then
