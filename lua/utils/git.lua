@@ -18,7 +18,7 @@ function M.git_auto_update()
 						and nil == string.find(obj.stdout, "Your branch is up to date with", 1, true)
 					then
 						vim.schedule(function()
-							debug_print("Git repo has new commits. Ready to pull.", 1)
+							debug_print("Git repo has new commits. Ready to pull.\n" .. obj.stdout, 1)
 						end)
 						vim.system({ 
               -- "cmd", "/c", "cd", vim.g.project_root_path, "&&", 
