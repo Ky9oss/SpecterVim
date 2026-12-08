@@ -83,15 +83,15 @@ if vim.g.use_lsp == 1 then
 
 	vim.lsp.config("lua_ls", {
 		on_init = function(client)
-			if client.workspace_folders then
-				local path = client.workspace_folders[1].name
-				if
-					path ~= vim.fn.stdpath("config")
-					and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc"))
-				then
-					return
-				end
-			end
+			-- if client.workspace_folders then
+			-- 	local path = client.workspace_folders[1].name
+			-- 	if
+			-- 		path ~= vim.fn.stdpath("config")
+			-- 		and (vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc"))
+			-- 	then
+			-- 		return
+			-- 	end
+			-- end
 
 			local path = {}
 			for word in string.gmatch(vim.fn.expand("./*.lua") .. vim.fn.expand("./**/*.lua"), "%S+") do
