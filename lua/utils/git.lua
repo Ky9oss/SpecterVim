@@ -8,10 +8,10 @@ function M.git_auto_update()
 	else
 		vim.system(
 			{ "proxychains", "-q", "git", "fetch", "origin" },
-			{ text = true, cwd = vim.g.project_root_path },
+			{ text = true, cwd = vim.fn.stdpath("config") },
 			function(obj)
 				if obj.code == 0 then
-					vim.system({ "git", "status" }, { text = true, cwd = vim.g.project_root_path }, function(obj)
+					vim.system({ "git", "status" }, { text = true, cwd = vim.fn.stdpath("config") }, function(obj)
 						if obj.code == 0 then
 							if
 								nil ~= obj.stdout
@@ -22,7 +22,7 @@ function M.git_auto_update()
 								end)
 								vim.system(
 									{ "proxychains", "-q", "git", "pull" },
-									{ text = true, cwd = vim.g.project_root_path },
+									{ text = true, cwd = vim.fn.stdpath("config") },
 									function(obj)
 										if obj.code == 0 then
 											vim.schedule(function()
