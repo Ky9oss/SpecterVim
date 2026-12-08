@@ -38,6 +38,10 @@ function M.git_auto_update()
                 end)
               end
 						end)
+          else
+            vim.schedule(function()
+              debug_print("Git: Your branch is up to date.", 1)
+            end)
 					end
 				else
 					vim.schedule(function()
