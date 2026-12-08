@@ -3,7 +3,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.copy_to_system = 1 -- duplicate 'y' in keymaps.lua
 vim.g.clangd = 1 -- enable clangd lsp OR use ctags without lsp (1 or 0)
-vim.g.debug = true -- enable debug
+vim.g.debug = false -- enable debug
 vim.g.nvim_tree_moved = 0 -- nvim_tree has moved from left to right (1 or 0)
 vim.g.fix_osc52 = 1 -- set this when copy osc52 have some troubles
 vim.g.use_lsp = 1
@@ -11,6 +11,11 @@ vim.g.is_windows = vim.fn.has("win32")
 
 -- global
 vim.g.health = { style = "float" }
+
+-- for windows
+if vim.g.is_windows == 1 then
+	vim.g.debug = true -- enable debug
+end
 
 -- vim.g.profiler = 0 -- a neovim lua profiler with Snacks.nvim
 
@@ -132,12 +137,15 @@ vim.diagnostic.config({
 	},
 })
 
+require("utils.debug")
+
 require("config.env")
 require("config.lazy")
 require("config.keymaps")
 require("config.commands")
 require("config.autocmds")
 require("config.lsp")
+
 require("utils.git").git_auto_update()
 
 -- Color
