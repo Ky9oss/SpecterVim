@@ -50,9 +50,7 @@
 - [ ] optimize ctags to become just like LSP
   - [ ] Funcitons
   - [ ] Macros
-  - [ ] Remove redunadancy: resolve projects' structures and get functions/macros/xxx in specific files without redundancy (*It's almost a LSP!*)
-    - [ ] Makefile/Autotools/Cmake/xxx
-    - [ ] resolve #include chain
+  - [x] Remove redunadancy: resolve projects' structures and get functions/macros/xxx in specific files without redundancy (*It's almost a LSP! Manually generate different tags for diffenrent need. That's all!*)
 - [ ] cmp-nvim-lsp: cmp does not trigger lsp cmp before type `C-n`
 
 

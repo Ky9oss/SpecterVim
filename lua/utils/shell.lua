@@ -60,7 +60,6 @@ function exec_bash_scripts(scriptpath, params, cwd)
 end
 
 --- Execute bash command and respect double quotes
----
 --- @param cmd string
 --- @param cwd string | nil
 --- @param on_result nil | function(bool)

@@ -3,7 +3,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.copy_to_system = 1 -- duplicate 'y' in keymaps.lua
 vim.g.clangd = 1 -- enable clangd lsp OR use ctags without lsp (1 or 0)
-vim.g.debug = false -- enable debug
+vim.g.debug = true -- enable debug
 vim.g.nvim_tree_moved = 0 -- nvim_tree has moved from left to right (1 or 0)
 vim.g.fix_osc52 = 1 -- set this when copy osc52 have some troubles
 vim.g.use_lsp = 1
@@ -138,6 +138,7 @@ require("config.keymaps")
 require("config.commands")
 require("config.autocmds")
 require("config.lsp")
+require("utils.git").git_auto_update()
 
 -- Color
 vim.api.nvim_set_hl(0, "WinSeparator", {
