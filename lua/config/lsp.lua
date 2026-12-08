@@ -30,7 +30,7 @@ if vim.g.use_lsp == 1 then
 				},
 			},
 		},
-		root_markers = { ".git", ".editorconfig", ".gitignore" },
+		root_markers = vim.g.root_markers,
 	})
 
 	if vim.g.clangd == 1 then
@@ -93,6 +93,11 @@ if vim.g.use_lsp == 1 then
 				end
 			end
 
+			local path = {}
+			for word in string.gmatch(vim.fn.expand("./*.lua") .. vim.fn.expand("./**/*.lua"), "%S+") do
+				table.insert(path, word)
+			end
+
 			client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
 				diagnostics = {
 					globals = { "vim" },
@@ -102,11 +107,7 @@ if vim.g.use_lsp == 1 then
 
 					-- Tell the language server how to find Lua modules same way as Neovim
 					-- (see `:h lua-module-load`)
-					path = {
-						"?.lua",
-						"lua/?.lua",
-						"lua/?/init.lua",
-					},
+					path = path,
 				},
 				-- Make the server aware of Neovim runtime files
 				workspace = {
@@ -119,19 +120,11 @@ if vim.g.use_lsp == 1 then
 						-- here.
 						-- '${3rd}/busted/library'
 					},
-					-- Or pull in all of 'runtimepath'.
-					-- NOTE: this is a lot slower and will cause issues when working on
-					-- your own configuration.
-					-- See https://github.com/neovim/nvim-lspconfig/issues/3189
-					-- library = {
-					--   vim.api.nvim_get_runtime_file('', true),
-					-- }
 				},
 			})
 		end,
-		settings = {
-			Lua = {},
-		},
+		filetypes = { "lua" },
+		root_markers = vim.g.root_markers,
 	})
 
 	vim.lsp.enable("lua_ls")

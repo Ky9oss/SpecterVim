@@ -5,14 +5,7 @@ return {
 		require("project_nvim").setup({
 			detection_methods = { "pattern", "lsp" },
 			-- cmd: `touch .r00t_here` to mark a project
-			patterns = {
-				"specterv.toml",
-				".r00t_here",
-				".git",
-				"package.json",
-				"Cargo.toml",
-				"*.sln",
-			},
+			patterns = vim.g.root_markers,
 		})
 
 		local project = require("project_nvim.project")

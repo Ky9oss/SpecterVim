@@ -11,6 +11,27 @@ vim.g.is_windows = vim.fn.has("win32")
 
 -- global
 vim.g.health = { style = "float" }
+vim.g.root_markers = {
+  -- lua
+	".luarc.json",
+	".luarc.jsonc",
+	".luacheckrc",
+	".stylua.toml",
+
+  -- specter
+	"specterv.toml",
+	".r00t_here",
+
+  -- git
+	".git",
+	"package.json",
+
+  -- rust
+	"Cargo.toml",
+
+  -- cs
+	"*.sln",
+}
 
 -- for windows
 if vim.g.is_windows == 1 then

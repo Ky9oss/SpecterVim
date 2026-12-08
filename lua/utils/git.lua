@@ -27,7 +27,7 @@ function M.git_auto_update()
 										if obj.code == 0 then
 											vim.schedule(function()
 												debug_print(obj.stdout, 1)
-												debug_print("SpecterVim has updated. Recommend restarting neovim.\n", 2)
+												debug_print("SpecterVim has updated. Recommend restarting neovim.\n", 3)
 											end)
 										else
 											vim.schedule(function()
