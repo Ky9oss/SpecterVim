@@ -9,9 +9,9 @@ function M.git_auto_update()
 		if vim.g.is_windows == 1 then
       -- stylua: ignore
 			vim.system({
-				"cmd", "/c", "cd", vim.g.project_root_path, "&&",
+				-- "cmd", "/c", "cd", vim.g.project_root_path, "&&",
 				"proxychains", "-q", "git", "fetch", "origin", "&&", "git", "status",
-			}, { text = true }, function(obj)
+			}, { text = true, cwd = vim.g.project_root_path }, function(obj)
 				if obj.code == 0 then
 					if
 						nil ~= obj.stdout
@@ -20,8 +20,10 @@ function M.git_auto_update()
 						vim.schedule(function()
 							debug_print("Git repo has new commits. Ready to pull.", 1)
 						end)
-						vim.system({ "cmd", "/c", "cd", vim.g.project_root_path, "proxychains", "-q", "git", "pull" }, 
-            { text = true }, function(obj)
+						vim.system({ 
+              -- "cmd", "/c", "cd", vim.g.project_root_path, "&&", 
+              "proxychains", "-q", "git", "pull" }, 
+            { text = true, cwd = vim.g.project_root_path }, function(obj)
               if obj.code == 0 then
                 vim.schedule(function()
                   debug_print(
