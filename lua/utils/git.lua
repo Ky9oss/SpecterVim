@@ -26,11 +26,8 @@ function M.git_auto_update()
 									function(obj)
 										if obj.code == 0 then
 											vim.schedule(function()
-												debug_print(
-													"Git auto update has done. Recommend restarting neovim.\n"
-														.. obj.stdout,
-													vim.log.levels.INFO
-												)
+												debug_print(obj.stdout, 1)
+												debug_print("SpecterVim has updated. Recommend restarting neovim.\n", 2)
 											end)
 										else
 											vim.schedule(function()
@@ -58,7 +55,10 @@ function M.git_auto_update()
 					end)
 				else
 					vim.schedule(function()
-						debug_print("[" .. obj.code .. "] " .. "Failed! STDERR: " .. obj.stderr .. "\n", vim.log.levels.ERROR)
+						debug_print(
+							"[" .. obj.code .. "] " .. "Failed! STDERR: " .. obj.stderr .. "\n",
+							vim.log.levels.ERROR
+						)
 					end)
 				end
 			end
